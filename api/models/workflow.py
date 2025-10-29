@@ -121,7 +121,7 @@ class Workflow(Base):
 
     id: Mapped[str] = mapped_column(StringUUID, server_default=sa.text("uuid_generate_v4()"))
     tenant_id: Mapped[str] = mapped_column(StringUUID, nullable=False)
-    app_id: Mapped[str] = mapped_column(StringUUID, nullable=False)
+    app_id: Mapped[str] = mapped_column(String(255), nullable=False)
     type: Mapped[str] = mapped_column(String(255), nullable=False)
     version: Mapped[str] = mapped_column(String(255), nullable=False)
     marked_name: Mapped[str] = mapped_column(default="", server_default="")
@@ -496,7 +496,7 @@ class WorkflowRun(Base):
 
     id: Mapped[str] = mapped_column(StringUUID, server_default=sa.text("uuid_generate_v4()"))
     tenant_id: Mapped[str] = mapped_column(StringUUID)
-    app_id: Mapped[str] = mapped_column(StringUUID)
+    app_id: Mapped[str] = mapped_column(String(255))
 
     workflow_id: Mapped[str] = mapped_column(StringUUID)
     type: Mapped[str] = mapped_column(String(255))
@@ -705,7 +705,7 @@ class WorkflowNodeExecutionModel(Base):
 
     id: Mapped[str] = mapped_column(StringUUID, server_default=sa.text("uuid_generate_v4()"))
     tenant_id: Mapped[str] = mapped_column(StringUUID)
-    app_id: Mapped[str] = mapped_column(StringUUID)
+    app_id: Mapped[str] = mapped_column(String(255))
     workflow_id: Mapped[str] = mapped_column(StringUUID)
     triggered_from: Mapped[str] = mapped_column(String(255))
     workflow_run_id: Mapped[Optional[str]] = mapped_column(StringUUID)
@@ -882,7 +882,7 @@ class ConversationVariable(Base):
 
     id: Mapped[str] = mapped_column(StringUUID, primary_key=True)
     conversation_id: Mapped[str] = mapped_column(StringUUID, nullable=False, primary_key=True, index=True)
-    app_id: Mapped[str] = mapped_column(StringUUID, nullable=False, index=True)
+    app_id: Mapped[str] = mapped_column(String(255), nullable=False, index=True)
     data: Mapped[str] = mapped_column(sa.Text, nullable=False)
     created_at: Mapped[datetime] = mapped_column(
         DateTime, nullable=False, server_default=func.current_timestamp(), index=True
@@ -963,7 +963,7 @@ class WorkflowDraftVariable(Base):
     )
 
     # "`app_id` maps to the `id` field in the `model.App` model."
-    app_id: Mapped[str] = mapped_column(StringUUID, nullable=False)
+    app_id: Mapped[str] = mapped_column(String(255), nullable=False)
 
     # `last_edited_at` records when the value of a given draft variable
     # is edited.

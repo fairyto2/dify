@@ -129,6 +129,7 @@ class AppService:
             default_model_config["model"] = json.dumps(default_model_dict)
 
         app = App(**app_template["app"])
+        app.id = args.get("id", None)
         app.name = args["name"]
         app.description = args.get("description", "")
         app.mode = args["mode"]

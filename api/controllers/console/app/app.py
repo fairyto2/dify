@@ -99,6 +99,7 @@ class AppListApi(Resource):
     def post(self):
         """Create app"""
         parser = reqparse.RequestParser()
+        parser.add_argument("id", type=str, location="json")
         parser.add_argument("name", type=str, required=True, location="json")
         parser.add_argument("description", type=_validate_description_length, location="json")
         parser.add_argument("mode", type=str, choices=ALLOW_CREATE_APP_MODES, location="json")

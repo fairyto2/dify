@@ -445,7 +445,7 @@ class AppDslService:
 
             # Create new app
             app = App()
-            app.id = str(uuid4())
+            app.id = app_data.get("id", str(uuid4()))
             app.tenant_id = account.current_tenant_id
             app.mode = app_mode.value
             app.name = name or app_data.get("name", "")
@@ -545,6 +545,7 @@ class AppDslService:
             "version": CURRENT_DSL_VERSION,
             "kind": "app",
             "app": {
+                "id": app_model.id,
                 "name": app_model.name,
                 "mode": app_model.mode,
                 "icon": "🤖" if app_model.icon_type == "image" else app_model.icon,
