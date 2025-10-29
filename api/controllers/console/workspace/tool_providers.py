@@ -453,6 +453,7 @@ class ToolWorkflowProviderCreateApi(Resource):
         tenant_id = user.current_tenant_id
 
         reqparser = reqparse.RequestParser()
+        reqparser.add_argument("id", type=uuid_value, required=True, nullable=False, location="json")
         reqparser.add_argument("workflow_app_id", type=uuid_value, required=True, nullable=False, location="json")
         reqparser.add_argument("name", type=alphanumeric, required=True, nullable=False, location="json")
         reqparser.add_argument("label", type=str, required=True, nullable=False, location="json")
@@ -465,6 +466,7 @@ class ToolWorkflowProviderCreateApi(Resource):
         args = reqparser.parse_args()
 
         return WorkflowToolManageService.create_workflow_tool(
+            id=args["id"],
             user_id=user_id,
             tenant_id=tenant_id,
             workflow_app_id=args["workflow_app_id"],

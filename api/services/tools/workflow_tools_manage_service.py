@@ -27,6 +27,7 @@ class WorkflowToolManageService:
     @staticmethod
     def create_workflow_tool(
         *,
+        id: str,
         user_id: str,
         tenant_id: str,
         workflow_app_id: str,
@@ -64,6 +65,7 @@ class WorkflowToolManageService:
             raise ValueError(f"Workflow not found for app {workflow_app_id}")
 
         workflow_tool_provider = WorkflowToolProvider(
+            id=id,
             tenant_id=tenant_id,
             user_id=user_id,
             app_id=workflow_app_id,
